@@ -1,236 +1,766 @@
+/* style.css — Mark A. Carino Portfolio */
+
+/* ---------- CSS VARIABLES ---------- */
+:root {
+  --blue:      #1a3bff;      /* Primary accent — bold blue */
+  --blue-dark: #0f24cc;      /* Darker blue for hover states */
+  --white:     #f5f5f5;      /* Off-white text */
+  --black:     #0a0a0a;      /* Near-black background */
+  --gray:      #1c1c1c;      /* Card/section backgrounds */
+  --gray-mid:  #333333;      /* Borders, dividers */
+  --gray-text: #999999;      /* Muted text */
+
+  --font-display: 'Bebas Neue', sans-serif;   /* Big bold headers */
+  --font-script:  'Dancing Script', cursive;  /* Signature style */
+  --font-body:    'DM Sans', sans-serif;       /* Readable body text */
+
+  --nav-height: 65px;
+  --max-width:  1100px;
+  --radius:     12px;
+  --transition: 0.3s ease;
+}
+
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+
 /* ============================================================
-   script.js — Mark A. Carino Portfolio
-   Handles: navbar, skill bar animations, scroll effects,
-            section fade-ins, hamburger menu, send button
+   NAVIGATION
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray-mid);
+  transition: background var(--transition);
+}
+
+/* Logo text */
+.nav-logo {
+  font-family: var(--font-script);
+  font-size: 1.4rem;
+  color: var(--blue);
+  letter-spacing: 0.5px;
+}
+
+/* Nav links list */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray-text);
+  transition: color var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+/* Hamburger (hidden on desktop) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+
+/* ============================================================
+   SHARED SECTION UTILITIES
    ============================================================ */
 
+/* Wrapper to limit content width and center it */
+.section-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+}
 
-// ============================================================
-// 1. NAVBAR — shrink on scroll + mobile hamburger toggle
-// ============================================================
+/* Big title used in every section */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--blue);
+  line-height: 0.95;
+  margin-bottom: 60px;
+  letter-spacing: 2px;
+}
 
-const navbar    = document.getElementById('navbar');
-const hamburger = document.getElementById('hamburger');
-const navLinks  = document.querySelector('.nav-links');
+/* ---------- SHARED PHOTO PLACEHOLDER ----------
+   
+*/
+.photo-placeholder {
+  display: flex;             /* shown by default; hidden by JS if real image loads */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  background: var(--gray);
+  color: var(--gray-text);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 20px;
+  border-radius: var(--radius);
+}
 
-// Shrink navbar background when user scrolls down
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 60) {
-    navbar.style.background = 'rgba(10, 10, 10, 0.97)';
-  } else {
-    navbar.style.background = 'rgba(10, 10, 10, 0.85)';
+.photo-placeholder span {
+  font-size: 2.5rem;
+}
+
+.photo-placeholder p {
+  font-weight: 500;
+  color: var(--white);
+}
+
+.photo-placeholder small {
+  font-size: 0.7rem;
+  color: var(--gray-text);
+}
+
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-height) + 40px) 40px 60px;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+
+  /* Subtle grain texture background */
+  background: radial-gradient(ellipse at 60% 40%, #0c1a5e 0%, var(--black) 65%);
+}
+
+/* Watermark "PORTFOLIO" text behind everything */
+.hero::before {
+  content: 'PORTFOLIO';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 18vw, 15rem);
+  color: rgba(255,255,255,0.03);
+  letter-spacing: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Small decorative label top-right */
+.item-label {
+  position: absolute;
+  top: calc(var(--nav-height) + 20px);
+  right: 40px;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--gray-text);
+  border: 1px solid var(--gray-mid);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Signature name "Mark A." */
+.hero-signature {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--white);
+  margin-bottom: -10px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+/* The big stacked DESI [photo] GNER title */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 15vw, 12rem);
+  line-height: 1;
+  letter-spacing: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: nowrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.title-desi,
+.title-gner {
+  color: var(--blue);
+  display: inline-block;
+}
+
+/* ==============================
+   HERO PHOTO FRAME
+=============================== */
+.hero-photo-frame {
+  width: 220px;
+  height: 280px;
+  flex-shrink: 0;
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 3px solid var(--blue);
+  box-shadow: 0 0 40px rgba(26, 59, 255, 0.4), 0 20px 60px rgba(0,0,0,0.6);
+  transition: transform var(--transition);
+}
+
+.hero-photo-frame:hover {
+  transform: scale(1.03);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* crops image to fill the frame nicely */
+  display: block;
+}
+
+/* Hero subtitle */
+.hero-subtitle {
+  font-size: 0.95rem;
+  color: var(--gray-text);
+  letter-spacing: 1px;
+  margin-top: 24px;
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+/* Scroll hint at bottom of hero */
+.scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: var(--gray-text);
+  text-transform: uppercase;
+  animation: bounce 2s infinite;
+}
+
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+.about {
+  padding: 120px 0;
+  background: var(--gray);
+}
+
+/* Side-by-side layout */
+.about .section-container {
+  display: flex;
+  gap: 80px;
+  align-items: flex-start;
+}
+
+.about-left {
+  flex: 1.2;
+}
+
+.about-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* Star next to ABOUT ME */
+.star {
+  color: var(--blue);
+  font-size: 60%;
+}
+
+.about-tagline {
+  font-size: 1.05rem;
+  color: var(--blue);
+  font-style: italic;
+  margin-bottom: 28px;
+  line-height: 1.7;
+  border-left: 3px solid var(--blue);
+  padding-left: 16px;
+}
+
+.about-body {
+  color: var(--gray-text);
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  line-height: 1.9;
+}
+
+.about-body strong {
+  color: var(--white);
+}
+
+/* ==============================
+   ABOUT PHOTO FRAME
+=============================== */
+.about-photo-frame {
+  width: 350px;
+  height: 600px;
+  position: relative;
+  border-radius: var(--radius);
+  overflow: visible;  /* allow corner decorations to peek out */
+}
+
+.about-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 3px solid var(--blue);
+  box-shadow: 16px 16px 0 var(--blue-dark);
+}
+
+/* Decorative corner brackets */
+.frame-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--white);
+  border-style: solid;
+  z-index: 2;
+}
+
+.frame-corner.top-left    { top: -6px;    left: -6px;    border-width: 3px 0 0 3px; }
+.frame-corner.top-right   { top: -6px;    right: -6px;   border-width: 3px 3px 0 0; }
+.frame-corner.bottom-left { bottom: -6px; left: -6px;    border-width: 0 0 3px 3px; }
+.frame-corner.bottom-right{ bottom: -6px; right: -6px;   border-width: 0 3px 3px 0; }
+
+
+/* ============================================================
+   SKILLS SECTION
+   ============================================================ */
+.skills {
+  padding: 120px 0;
+  background: var(--black);
+}
+
+/* 2-column grid for skill bars */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 80px;
+}
+
+.skill-item {
+  /* Fade-in handled by JS */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.skill-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.skill-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+
+.skill-percent {
+  font-size: 0.85rem;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* The grey track */
+.skill-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--gray-mid);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* The animated blue fill */
+.skill-fill {
+  height: 100%;
+  width: 0%;               /* starts at 0, animated by JS to data-width */
+  background: linear-gradient(90deg, var(--blue-dark), var(--blue));
+  border-radius: 4px;
+  transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+
+/* ============================================================
+   INTEREST SECTION
+   ============================================================ */
+.interest {
+  padding: 120px 0;
+  background: var(--gray);
+}
+
+/* 4-column grid for interest cards */
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.interest-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transition: transform var(--transition);
+}
+
+.interest-card:hover {
+  transform: translateY(-6px);
+}
+
+/* ==============================
+   INTEREST PHOTO FRAMES
+=============================== */
+.interest-photo-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;     /* maintains a landscape shape */
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid var(--gray-mid);
+  position: relative;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.interest-card:hover .interest-photo-frame {
+  border-color: var(--blue);
+  box-shadow: 0 0 24px rgba(26, 59, 255, 0.35);
+}
+
+.interest-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.interest-card:hover .interest-photo {
+  transform: scale(1.06);   /* subtle zoom on hover */
+}
+
+.interest-label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+
+/* ============================================================
+   CONTACT SECTION
+   ============================================================ */
+.contact {
+  padding: 120px 0;
+  background: var(--black);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contact-quote {
+  font-style: italic;
+  color: var(--gray-text);
+  margin-bottom: 36px;
+  line-height: 1.8;
+  font-size: 0.95rem;
+  border-left: 3px solid var(--blue);
+  padding-left: 16px;
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray-text);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: var(--gray);
+  border: 1px solid var(--gray-mid);
+  border-radius: 8px;
+  padding: 14px 18px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(26, 59, 255, 0.15);
+}
+
+/* Send button */
+.send-btn {
+  margin-top: 8px;
+  padding: 14px 40px;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.send-btn:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26, 59, 255, 0.4);
+}
+
+.send-btn:active {
+  transform: translateY(0);
+}
+
+/* Contact info cards */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--gray);
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--gray-mid);
+  font-size: 0.9rem;
+  transition: border-color var(--transition);
+}
+
+.contact-info-item:hover {
+  border-color: var(--blue);
+}
+
+.contact-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--gray);
+  border-top: 1px solid var(--gray-mid);
+  text-align: center;
+  padding: 24px 40px;
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  color: var(--gray-text);
+}
+
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+
+/* Used for hero elements fading in on page load */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* Bounce for the scroll hint arrow */
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0);   }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+
+/* ============================================================
+   RESPONSIVE — TABLET (max 900px)
+   ============================================================ */
+@media (max-width: 900px) {
+
+  /* Stack about section vertically */
+  .about .section-container {
+    flex-direction: column;
+    gap: 50px;
   }
-});
 
-// Toggle mobile nav open/close
-hamburger.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-});
-
-// Close mobile nav when a link is clicked
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-  });
-});
-
-
-// ============================================================
-// 2. ACTIVE NAV LINK — highlight current section in navbar
-// ============================================================
-
-const sections  = document.querySelectorAll('section[id]');
-const allLinks  = document.querySelectorAll('.nav-links a');
-
-// Uses IntersectionObserver to detect which section is visible
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        // Remove active from all links
-        allLinks.forEach(l => l.style.color = '');
-
-        // Add active color to the matching link
-        const activeLink = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-        if (activeLink) activeLink.style.color = 'var(--blue)';
-      }
-    });
-  },
-  { rootMargin: '-40% 0px -40% 0px' }  // triggers when section is in the middle of viewport
-);
-
-sections.forEach(section => sectionObserver.observe(section));
-
-
-// ============================================================
-// 3. SKILL BARS — animate width when scrolled into view
-// ============================================================
-
-const skillFills = document.querySelectorAll('.skill-fill');
-const skillItems = document.querySelectorAll('.skill-item');
-
-// When a skill row enters the viewport, fade it in and animate the bar
-const skillObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const item = entry.target;
-        const fill = item.querySelector('.skill-fill');
-
-        // Fade the skill row in
-        item.classList.add('visible');
-
-        // Expand the bar to the percentage stored in data-width
-        if (fill) {
-          const targetWidth = fill.getAttribute('data-width');
-          // Small delay so the fade-in starts first
-          setTimeout(() => {
-            fill.style.width = targetWidth + '%';
-          }, 200);
-        }
-
-        // Stop observing once animated (we only want it once)
-        skillObserver.unobserve(item);
-      }
-    });
-  },
-  { threshold: 0.3 }   // fire when 30% of element is visible
-);
-
-skillItems.forEach(item => skillObserver.observe(item));
-
-
-// ============================================================
-// 4. SECTION FADE-IN — generic fade-up on scroll
-// ============================================================
-
-// These classes will get a fade-up animation when visible
-const fadeTargets = document.querySelectorAll(
-  '.about-left, .about-right, .interest-card, .contact-form-wrap, .contact-info'
-);
-
-// Add the CSS we need dynamically so JS controls it
-fadeTargets.forEach(el => {
-  el.style.opacity    = '0';
-  el.style.transform  = 'translateY(30px)';
-  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
-});
-
-const fadeObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        // Stagger the delay slightly for each card
-        const delay = (entry.target.dataset.delay || 0) + 'ms';
-        entry.target.style.transitionDelay = delay;
-
-        entry.target.style.opacity   = '1';
-        entry.target.style.transform = 'translateY(0)';
-        fadeObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.15 }
-);
-
-// Add staggered delays to interest cards
-document.querySelectorAll('.interest-card').forEach((card, i) => {
-  card.dataset.delay = i * 80;   // 0ms, 80ms, 160ms, 240ms
-});
-
-fadeTargets.forEach(el => fadeObserver.observe(el));
-
-
-// ============================================================
-// 5. SEND BUTTON — simple feedback on click
-// ============================================================
-
-const sendBtn = document.getElementById('sendBtn');
-
-sendBtn.addEventListener('click', () => {
-  const name    = document.getElementById('name').value.trim();
-  const email   = document.getElementById('email').value.trim();
-  const message = document.getElementById('message').value.trim();
-
-  // Basic check: are all fields filled?
-  if (!name || !email || !message) {
-    // Shake button to show error
-    sendBtn.style.background = '#cc2200';
-    sendBtn.textContent = 'Fill all fields!';
-    setTimeout(() => {
-      sendBtn.style.background = '';
-      sendBtn.textContent = 'Send Message';
-    }, 2000);
-    return;
+  .about-right {
+    width: 100%;
+    justify-content: flex-start;
   }
 
-  // Success state
-  sendBtn.textContent = 'Sent! ✓';
-  sendBtn.style.background = '#1a8c4e';
-  sendBtn.disabled = true;
-
-  // Reset after 3 seconds
-  setTimeout(() => {
-    sendBtn.textContent = 'Send Message';
-    sendBtn.style.background = '';
-    sendBtn.disabled = false;
-    document.getElementById('name').value    = '';
-    document.getElementById('email').value   = '';
-    document.getElementById('message').value = '';
-  }, 3000);
-});
-
-
-// ============================================================
-// 6. SMOOTH SCROLL — offset for fixed navbar height
-// ============================================================
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    e.preventDefault();
-
-    const target = document.querySelector(this.getAttribute('href'));
-    if (!target) return;
-
-    // Get navbar height so we don't hide content behind it
-    const navHeight = document.getElementById('navbar').offsetHeight;
-    const targetTop = target.getBoundingClientRect().top + window.scrollY - navHeight;
-
-    window.scrollTo({
-      top: targetTop,
-      behavior: 'smooth'
-    });
-  });
-});
-
-
-// ============================================================
-// 7. PHOTO PLACEHOLDER LOGIC
-//    If a real image loads, hide the placeholder automatically.
-//    If the image fails (empty src), show the placeholder.
-// ============================================================
-
-document.querySelectorAll('img.hero-photo, img.about-photo, img.interest-photo').forEach(img => {
-  const frame       = img.parentElement;
-  const placeholder = frame.querySelector('.photo-placeholder');
-
-  if (!placeholder) return;
-
-  if (!img.src || img.src === window.location.href) {
-    // No src set — show placeholder, hide img tag
-    img.style.display    = 'none';
-    placeholder.style.display = 'flex';
-  } else {
-    // Src is set — hide placeholder when image loads
-    img.addEventListener('load', () => {
-      placeholder.style.display = 'none';
-      img.style.display         = 'block';
-    });
-
-    // Show placeholder if image fails to load
-    img.addEventListener('error', () => {
-      img.style.display         = 'none';
-      placeholder.style.display = 'flex';
-    });
+  .about-photo-frame {
+    width: 100%;
+    max-width: 340px;
+    height: 360px;
   }
-});
+
+  /* 2-column interests */
+  .interest-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Single-column contact */
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — MOBILE (max 600px)
+   ============================================================ */
+@media (max-width: 600px) {
+
+  /* Show hamburger, hide nav links */
+  .hamburger { display: flex; }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    width: 100%;
+    background: var(--black);
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--gray-mid);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  /* Hero title smaller on mobile */
+  .hero-title {
+    flex-direction: column;
+    gap: 10px;
+    font-size: clamp(4rem, 20vw, 6rem);
+  }
+
+  .hero-photo-frame {
+    width: 160px;
+    height: 200px;
+  }
+
+  /* Single-column skills */
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Single-column interests */
+  .interest-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .section-container {
+    padding: 0 24px;
+  }
+
+  .navbar {
+    padding: 0 24px;
+  }
+}
